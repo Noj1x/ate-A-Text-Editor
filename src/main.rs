@@ -167,6 +167,8 @@ fn run_app(
                     continue;
                 }
 
+                editor.follow_cursor = true;
+
                 let ctrl = key.modifiers.contains(KeyModifiers::CONTROL);
                 let alt = key.modifiers.contains(KeyModifiers::ALT);
                 let shift = key.modifiers.contains(KeyModifiers::SHIFT);
@@ -202,6 +204,7 @@ fn run_app(
 
             Event::Paste(text) => {
                 editor.insert_text(&text);
+                editor.follow_cursor = true;
                 editor.status_msg = "Đã paste".to_string();
             }
 
@@ -214,10 +217,12 @@ fn run_app(
                 }
                 MouseEventKind::ScrollUp => {
                     editor.scroll_row = editor.scroll_row.saturating_sub(3);
+                    editor.follow_cursor = false;
                 }
                 MouseEventKind::ScrollDown => {
-                    let max_scroll = editor.lines.len().saturating_sub(1);
+                    let max_scroll = editor.lines.len().saturating_sub(editor.last_view_height.max(1));
                     editor.scroll_row = (editor.scroll_row + 3).min(max_scroll);
+                    editor.follow_cursor = false;
                 }
                 _ => {}
             },

@@ -16,7 +16,7 @@ pub fn render(frame: &mut Frame, editor: &mut Editor) {
     let block = Block::default()
         .borders(Borders::ALL)
         .title(Span::styled(
-            " Text Editor ",
+            " ate: A Text Editor ",
             Style::default()
                 .fg(Color::Cyan)
                 .add_modifier(Modifier::BOLD),
@@ -24,6 +24,7 @@ pub fn render(frame: &mut Frame, editor: &mut Editor) {
 
     let inner = block.inner(chunks[0]);
     let view_height = inner.height as usize;
+    let view_width = inner.width as usize;
     let num_digits = editor.lines.len().to_string().len().max(3);
     let gutter_width = (num_digits + 3) as u16; // VD: "  1 | "
     let text_width = inner.width.saturating_sub(gutter_width) as usize;
@@ -35,7 +36,10 @@ pub fn render(frame: &mut Frame, editor: &mut Editor) {
     );
 
     editor.last_view_height = view_height.max(1);
-    editor.ensure_visible(view_height, text_width);
+    if editor.follow_cursor {
+        editor.ensure_visible(view_height, view_width);
+        editor.follow_cursor = false; // Đã cuộn theo con trỏ xong thì tắt cờ
+    }
 
     let selection = editor.selection_range();
     let vis_start = editor.scroll_col;

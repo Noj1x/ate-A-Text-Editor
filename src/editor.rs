@@ -53,6 +53,7 @@ pub struct Editor {
     pub file_path: Option<PathBuf>,
     pub dirty: bool,
     pub text_area: (u16, u16, u16, u16),
+    pub follow_cursor: bool,
     clipboard: Option<Clipboard>,
     internal_clipboard: String, // Dự phòng nếu chạy trên terminal không có GUI clipboard
 }
@@ -74,12 +75,13 @@ impl Editor {
             scroll_row: 0,
             scroll_col: 0,
             last_view_height: 20,
-            status_msg: "Sẵn sàng - Thử gõ C++, bấm Enter sau '{', hoặc Ctrl+A/C/V/S".to_string(),
+            status_msg: "ate: A Text Editor, bấm Enter sau '{', hoặc Ctrl+A/C/V/S".to_string(),
             file_path: None,
             dirty: false,
             clipboard: Clipboard::new().ok(),
             internal_clipboard: String::new(),
             text_area: (0, 0, 0, 0),
+            follow_cursor: true,
         }
     }
 
