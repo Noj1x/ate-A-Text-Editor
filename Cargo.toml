@@ -1,0 +1,13 @@
+[package]
+name = "TextEditorV1"
+version = "0.2.0"
+edition = "2026"
+
+[dependencies]
+ratatui = "0.29.0"
+crossterm = "0.28.1"
+arboard = "3.4.1"
+
+[[bin]]
+name = "ate"
+path = "src/main.rs"
